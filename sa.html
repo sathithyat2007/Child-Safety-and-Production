@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Child Safety & Protection — SafeSteps</title>
+  <link rel="icon" type="image/x-icon" href="./safety Image.png">
+  <meta name="description" content="Practical guides, interactive infographics, kid-friendly stories and a safety quiz to help parents, teachers and children stay safe." />
+  <style>
+    :root{
+      --bg:#f4f8fb;
+      --card:#ffffff;
+      --brand:#0f9d58;
+      --accent:#0b6d9a;
+      --muted:#6b7280;
+      --radius:14px;
+      --max-width:1100px;
+      --shadow: 0 6px 20px rgba(12,28,54,0.08);
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, Arial;color:#07314a;background:linear-gradient(180deg,var(--bg),#eef6fb);}
+    header{background:linear-gradient(90deg,var(--brand),var(--accent));color:#fff;padding:28px 20px;position:sticky;top:0;z-index:20;box-shadow:0 6px 18px rgba(10,40,60,0.12);}
+    header .wrap{max-width:var(--max-width);margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:20px}
+    .logo{display:flex;align-items:center;gap:12px;font-weight:700}
+    .logo svg{width:44px;height:44px}
+    nav ul{list-style:none;margin:0;padding:0;display:flex;gap:16px}
+    nav a{color:rgba(255,255,255,0.95);text-decoration:none;font-weight:600}
+    main{max-width:var(--max-width);margin:28px auto;padding:18px}
+    .hero{display:grid;grid-template-columns:1fr 420px;gap:28px;align-items:center}
+    .hero-card{background:linear-gradient(180deg,var(--card),#fbffff);padding:28px;border-radius:var(--radius);box-shadow:var(--shadow)}
+    .hero h1{margin:0 0 8px;font-size:26px;color:#07314a}
+    .hero p{margin:0 0 18px;color:var(--muted)}
+    .cta-row{display:flex;gap:12px;flex-wrap:wrap}
+    .btn{background:var(--brand);color:#fff;padding:10px 14px;border-radius:10px;border:none;cursor:pointer;font-weight:700}
+    .btn.alt{background:#fff;color:var(--accent);box-shadow:0 2px 8px rgba(11,109,154,0.12)}
+    .quick-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:14px}
+    .card{background:var(--card);padding:14px;border-radius:12px;box-shadow:var(--shadow)}
+    .card h4{margin:0 0 6px}
+    @media (max-width:980px){
+      .hero{grid-template-columns:1fr}
+      .quick-cards{grid-template-columns:repeat(2,1fr)}
+    }
+    @media (max-width:560px){
+      nav ul{display:none}
+      .quick-cards{grid-template-columns:1fr}
+    }
+    section{margin:28px 0}
+    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    @media (max-width:980px){.grid{grid-template-columns:repeat(2,1fr)}}
+    @media (max-width:560px){.grid{grid-template-columns:1fr}}
+    .infographic{padding:18px;border-radius:12px;background:linear-gradient(180deg,rgba(15,157,88,0.04),rgba(11,109,154,0.02));}
+    .info-step{display:flex;gap:12px;align-items:flex-start;padding:10px;border-radius:8px;cursor:pointer}
+    .info-step:hover{background:rgba(11,109,154,0.03)}
+    .badge{width:44px;height:44px;border-radius:10px;background:var(--card);display:grid;place-items:center;box-shadow:0 6px 20px rgba(11,109,154,0.06)}
+    .stories{display:flex;flex-direction:column;gap:12px}
+    .story{display:flex;gap:12px;padding:12px;border-radius:12px;background:var(--card);box-shadow:var(--shadow);align-items:center}
+    .story img{width:140px;height:90px;object-fit:cover;border-radius:8px}
+    .story h4{margin:0}
+    .story .muted{margin:6px 0 0}
+    .modal{position:fixed;top:0;left:0;width:100%;height:100%;display:none;background:rgba(0,0,0,0.6);align-items:center;justify-content:center;z-index:1001;padding:20px}
+    .modal.show{display:flex}
+    .modal-content{background:#fff;border-radius:12px;max-width:760px;width:100%;box-shadow:0 12px 40px rgba(0,0,0,0.25);overflow:hidden;position:relative;padding:18px}
+    .close-btn{background:#ff6b6b;color:#fff;border:none;padding:8px 12px;border-radius:8px;cursor:pointer;position:absolute;top:12px;right:12px}
+    .quiz-card{padding:18px;border-radius:12px;background:linear-gradient(180deg,var(--card),#fbffff);box-shadow:var(--shadow)}
+    .question{margin:12px 0}
+    .options{display:flex;flex-direction:column;gap:8px}
+    .option{padding:10px;border-radius:10px;border:1px solid #e6eef5;background:#fff;cursor:pointer}
+    .option input{margin-right:8px}
+    .progress{height:10px;background:#e6eef5;border-radius:100px;overflow:hidden;margin-top:12px}
+    .progress > i{display:block;height:100%;background:linear-gradient(90deg,var(--brand),var(--accent));width:0}
+    .result{padding:12px;border-radius:10px;margin-top:12px}
+    footer{margin-top:36px;padding:20px;border-radius:12px;background:linear-gradient(180deg,#0a2b36, #052b36);color:#cfeff0;text-align:center}
+    .muted{color:var(--muted)}
+    a.inline{color:var(--accent);text-decoration:none;font-weight:700}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <div class="logo">
+        <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg"><rect width="48" height="48" rx="10" fill="#fff"/><path d="M24 10c3.866 0 7 3.134 7 7v5h-4v10h-6v-10h-4v-5c0-3.866 3.134-7 7-7z" fill="#0f9d58"/></svg>
+        <div>
+          <div style="font-size:16px">SafeSteps</div>
+          <div style="font-size:12px;color:rgba(255,255,255,0.85);margin-top:2px">Child Safety & Protection</div>
+        </div>
+      </div>
+      <nav>
+        <ul>
+          <li><a href="#guides">Guides</a></li>
+          <li><a href="#infographics">Infographics</a></li>
+          <li><a href="#stories">Stories</a></li>
+          <li><a href="#video">Video</a></li>
+          <li><a href="#quiz">Quiz</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="hero-card" style="padding:20px;">
+        <h1>Protecting children starts with simple steps</h1>
+        <p class="muted">Practical tips for parents, teachers and children — easy to implement and kid-friendly. Explore guides, interactive infographics, safe stories and a short quiz to check learning.</p>
+        <div class="cta-row" style="margin-top:12px;">
+          <button class="btn" onclick="document.getElementById('quiz').scrollIntoView({behavior:'smooth'})">Take the Quiz</button>
+          <button class="btn alt" onclick="document.getElementById('guides').scrollIntoView({behavior:'smooth'})">Browse Guides</button>
+        </div>
+      </div>
+      <aside style="display:flex;flex-direction:column;gap:12px">
+        <div class="hero-card" style="display:flex;flex-direction:column;gap:10px">
+          <h3 style="margin:0">Interactive Infographic</h3>
+          <div class="infographic" id="interactiveInfographic">
+            <div class="info-step" data-step="0"><div class="badge">1</div><div><strong>Privacy Settings</strong><div class="muted">Set devices to private, use parental controls.</div></div></div>
+            <div class="info-step" data-step="1"><div class="badge">2</div><div><strong>Talk Often</strong><div class="muted">Open conversations about online experiences and feelings.</div></div></div>
+            <div class="info-step" data-step="2"><div class="badge">3</div><div><strong>Emergency Plan</strong><div class="muted">Create a family code word & meeting point.</div></div></div>
+          </div>
+          <small class="muted">Tip: Click any step to highlight it</small>
+          <div style="display:flex;gap:8px;margin-top:8px">
+            <button class="btn alt" onclick="highlightStep(0)">Step 1</button>
+            <button class="btn alt" onclick="highlightStep(1)">Step 2</button>
+            <button class="btn alt" onclick="highlightStep(2)">Step 3</button>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <!-- Guides Section -->
+    <section id="guides">
+      <h2>Guides for Parents, Teachers & Kids</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>For Parents</h3>
+          <p class="muted">How to create a safe home environment, set digital boundaries and spot signs of distress.</p>
+          <ul class="muted"><li>Keep devices in common areas</li><li>Use strong passwords and 2FA</li><li>Have regular check-ins</li></ul>
+        </div>
+        <div class="card">
+          <h3>For Teachers</h3>
+          <p class="muted">Classroom policies, bullying response templates and reporting resources.</p>
+          <ul class="muted"><li>Establish clear anti-bullying rules</li><li>Document incidents</li><li>Communicate with guardians promptly</li></ul>
+        </div>
+        <div class="card">
+          <h3>For Kids (Kid-friendly)</h3>
+          <p class="muted">Simple rules kids can remember — "Check with mom/dad", "Share only safe info", "Use the family code word".</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Stories Section -->
+    <section id="stories">
+      <h2>Safe vs Unsafe Stories</h2>
+      <div class="stories">
+        <div class="story">
+          <img src="https://images.unsplash.com/photo-1504151932400-72d4384f04b3?auto=format&fit=crop&w=600&q=60" alt="Lost in Market">
+          <h4>Lost in the Market</h4>
+          <p class="muted">A child gets lost but remembers safety steps and finds help.</p>
+        </div>
+        <div class="story">
+          <img src="https://images.unsplash.com/photo-1508873535684-277a3cbcc4e8?auto=format&fit=crop&w=600&q=60" alt="Stranger at Park">
+          <h4>Stranger at the Park</h4>
+          <p class="muted">Learning to say no and finding a trusted adult quickly.</p>
+        </div>
+        <div class="story">
+          <img src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=600&q=60" alt="Online Friend">
+          <h4>Online Friend</h4>
+          <p class="muted">Understanding safe sharing habits and boundaries online.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Video Section -->
+    <section id="video">
+      <h2>Safety Video</h2>
+      <div class="video-container" style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;border-radius:12px;box-shadow:0 6px 20px rgba(12,28,54,0.08);margin-top:12px;">
+        <iframe src="https://www.youtube.com/embed/SY7RhBszp0k" 
+                frameborder="0" 
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                allowfullscreen 
+                style="position:absolute;top:0;left:0;width:100%;height:100%;border-radius:12px;">
+        </iframe>
+      </div>
+    </section>
+
+    <!-- Quiz Section -->
+    <section id="quiz">
+      <h2>Safety Quiz</h2>
+      <div class="quiz-card" id="quizCard"></div>
+      <button class="btn" id="submitQuiz" style="margin-top:12px;">Submit Quiz</button>
+      <div id="quizResult" class="result"></div>
+    </section>
+
+  </main>
+
+  <footer>
+    SafeSteps &copy; 2025 — Helping children stay safe. <br>
+    <small class="muted">Learn more about child safety and protection at <a href="#" class="inline">official resources</a></small>
+  </footer>
+
+  <script>
+    const STORIES = [
+      {title:'Lost in the Market',text:'Ravi got lost in a crowded market. He stayed in one place and looked for a police officer instead of panicking. Soon, he was reunited with his parents safely.'},
+      {title:'Stranger at the Park',text:'While playing, a stranger offered sweets to Meera. She firmly said no and ran to her teacher. This kept her safe from danger.'},
+      {title:'Online Friend',text:'Arjun made a new friend online who asked for his address. Arjun remembered not to share personal details and told his parents instead.'}
+    ];
+
+    function highlightStep(index){
+      const steps=document.querySelectorAll('#interactiveInfographic .info-step');
+      steps.forEach((s,i)=>s.style.background=(i===index?'rgba(11,109,154,0.08)':'transparent'));
+    }
+
+    const quizData = [
+      {question: "What should you do if a stranger offers candy?", options: ["Take it", "Say no and find a trusted adult"], answer: 1},
+      {question: "Lost in a crowded place, safest action?", options: ["Run to find parents", "Stay in place and look for adult help"], answer: 1},
+      {question: "Should you share personal info online?", options: ["Yes if friendly", "Never without parent's permission"], answer: 1}
+    ];
+
+    const quizCard = document.getElementById("quizCard");
+    quizData.forEach((q, idx)=>{
+      const div = document.createElement("div");
+      div.innerHTML = `<div class="question">${idx+1}. ${q.question}</div>
+      <div class="options">${q.options.map((opt,i)=>`<label class="option"><input type="radio" name="q${idx}" value="${i}"> ${opt}</label>`).join('')}</div>`;
+      quizCard.appendChild(div);
+    });
+
+    document.getElementById("submitQuiz").onclick = function() {
+      let score = 0;
+      quizData.forEach((q, idx)=>{
+        const selected = document.querySelector(`input[name="q${idx}"]:checked`);
+        if(selected && parseInt(selected.value) === q.answer) score++;
+      });
+      document.getElementById("quizResult").innerHTML = `<strong>Your Score: ${score}/${quizData.length}</strong><br>${score===quizData.length?'Excellent! ✅':score>=quizData.length/2?'Good! ⚠️':'Keep learning ❌'}`;
+    };
+  </script>
+</body>
+</html>
